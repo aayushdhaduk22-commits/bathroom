@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Bath Specialists</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2b5e;
+      --navy-dark: #111d42;
+      --gold: #d4a017;
+      --gold-light: #f0c040;
+      --white: #ffffff;
+      --off-white: #f7f8fc;
+      --text-dark: #1a1a2e;
+      --text-mid: #444;
+      --border: #dde1ef;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─────────────── NAV ─────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(20px, 5vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      box-shadow: 0 2px 12px rgba(26,43,94,0.06);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo svg { width: 38px; height: 38px; flex-shrink: 0; }
+
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+
+    .nav-logo-top {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(16px, 2vw, 20px);
+      letter-spacing: 2.5px;
+      color: var(--navy);
+    }
+
+    .nav-logo-divider {
+      display: flex; align-items: center; gap: 5px; margin: 2px 0;
+    }
+    .nav-logo-divider hr { flex: 1; border: none; border-top: 1px solid var(--navy); }
+    .nav-logo-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(18px, 3vw, 40px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 7px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--navy-dark) !important; color: var(--white) !important; }
+
+    /* hide nav links on small screens */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─────────────── HERO SECTION ─────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 68px);
+      background: var(--white);
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+    }
+
+    /* LEFT PANEL */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(40px, 6vw, 100px) clamp(28px, 5vw, 80px);
+      background: var(--white);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .hero-h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(38px, 5.5vw, 72px);
+      line-height: 0.97;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 .gold { color: var(--gold); }
+
+    .hero-divider {
+      width: 64px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--text-mid);
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    /* badges inline row */
+    .hero-badges {
+      display: flex;
+      gap: 0;
+      background: var(--off-white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      max-width: 460px;
+    }
+
+    .h-badge {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(14px, 2vw, 20px) 8px;
+      gap: 8px;
+      position: relative;
+    }
+    .h-badge + .h-badge::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 15%; bottom: 15%;
+      width: 1px;
+      background: var(--border);
+    }
+    .h-badge-icon {
+      width: clamp(44px, 4.5vw, 54px);
+      height: clamp(44px, 4.5vw, 54px);
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .h-badge-icon svg {
+      width: 55%;
+      height: 55%;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .h-badge-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(11px, 1.1vw, 13px);
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      text-align: center;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* rating row */
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .stars { display: flex; gap: 3px; }
+    .stars svg { width: clamp(18px, 2vw, 24px); height: clamp(18px, 2vw, 24px); }
+    .rating-txt { font-size: clamp(13px, 1.3vw, 15px); color: #555; }
+    .rating-txt strong { font-size: clamp(15px, 1.5vw, 17px); font-weight: 700; color: var(--text-dark); }
+
+    /* CTA button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: clamp(16px, 2vw, 22px) clamp(24px, 3vw, 36px);
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(18px, 2vw, 24px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(26,43,94,0.25);
+      align-self: flex-start;
+      max-width: 100%;
+      width: 100%;
+      max-width: 420px;
+    }
+    .cta-btn:hover {
+      background: var(--navy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(26,43,94,0.35);
+    }
+    .arrow-circle {
+      width: clamp(30px, 2.5vw, 38px);
+      height: clamp(30px, 2.5vw, 38px);
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .arrow-circle svg {
+      width: 52%; height: 52%;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* footer trust */
+    .hero-trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666;
+    }
+    .trust-item svg {
+      width: 15px; height: 15px;
+      fill: none; stroke: var(--navy);
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* RIGHT PANEL — image */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 6s ease;
+    }
+    .hero-right:hover img { transform: scale(1.03); }
+
+    /* overlay gradient on image */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,43,94,0.18) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    /* badge pill on the image */
+    .img-pill {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      z-index: 2;
+      background: var(--white);
+      border-radius: 50px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      animation: slideIn 0.7s 0.4s ease both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .img-pill-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(34,197,94,0.25); }
+      50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0.1); }
+    }
+    .img-pill-text { font-size: 13px; font-weight: 700; color: var(--navy); letter-spacing: 0.2px; }
+
+    @media (max-width: 900px) {
+      .hero-right { min-height: 300px; }
+      .img-pill { bottom: 16px; left: 16px; }
+    }
+
+    /* ─────────────── FEATURES STRIP ─────────────── */
+    .features {
+      background: var(--navy);
+      padding: clamp(40px, 5vw, 70px) clamp(20px, 5vw, 80px);
+    }
+
+    .features-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .features-title span { color: var(--gold); }
+    .features-sub {
+      font-size: clamp(14px, 1.4vw, 16px);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: clamp(24px, 3vw, 36px) clamp(20px, 2.5vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .feat-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+    }
+    .feat-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(212,160,23,0.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feat-icon svg {
+      width: 28px; height: 28px;
+      fill: none; stroke: var(--gold);
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .feat-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .feat-desc {
+      font-size: clamp(13px, 1.3vw, 15px);
+      color: rgba(255,255,255,0.6);
+      line-height: 1.55;
+    }
+
+
+
+    /* ─────────────── BOTTOM CTA ─────────────── */
+    .bottom-cta {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      padding: clamp(50px, 7vw, 90px) clamp(20px, 5vw, 80px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .bottom-cta h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(30px, 5vw, 58px);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .bottom-cta h2 span { color: var(--gold); }
+    .bottom-cta p {
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+    .bottom-cta .cta-btn {
+      margin-top: 12px;
+      max-width: 380px;
+    }
+    .bottom-trust {
+      display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; margin-top: 10px;
+    }
+    .bottom-trust .trust-item { color: rgba(255,255,255,0.55); }
+    .bottom-trust .trust-item svg { stroke: rgba(255,255,255,0.55); }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer {
+      background: var(--navy-dark);
+      padding: 22px clamp(20px, 5vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+    /* page-load animation */
+    .hero-left > * {
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.12s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.18s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.24s; }
+    .hero-left > *:nth-child(5) { animation-delay: 0.30s; }
+    .hero-left > *:nth-child(6) { animation-delay: 0.36s; }
+    .hero-left > *:nth-child(7) { animation-delay: 0.42s; }
+    .hero-left > *:nth-child(8) { animation-delay: 0.48s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 38 38" fill="none">
+      <path d="M19 4C19 4 11 14 11 21A8 8 0 0 0 27 21C27 14 19 4 19 4Z" fill="#1a2b5e"/>
+      <path d="M15 23Q17 27.5 19 24.5Q21 27.5 23 23" stroke="#d4a017" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-top">MODERN BATH</span>
+      <div class="nav-logo-divider"><hr/><span class="nav-logo-sub">SPECIALISTS</span><hr/></div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <span class="hero-eyebrow">America's #1 Bath Remodeling</span>
+
+    <h1 class="hero-h1">
+      YOUR BATHROOM<br>
+      COULD LOOK<br>
+      LIKE THIS IN<br>
+      AS LITTLE AS <span class="gold">1 DAY</span>
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-sub">
+      See why homeowners across America are upgrading their bathrooms without major renovation — no mess, no stress, no demo.
+    </p>
+
+    <!-- BADGES -->
+    <div class="hero-badges">
+
+      <div class="h-badge">
+        <div class="h-badge-icon">
+          <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><polyline points="14,7 14,14 18,17"/></svg>
+        </div>
+        <span class="h-badge-label">Fast<br>Installation</span>
+      </div>
+      <div class="h-badge">
+        <div class="h-badge-icon">
+          <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 8v12M11 10.5c0-1.38 1.34-2.5 3-2.5s3 1.12 3 2.5-1.34 2.5-3 2.5-3 1.12-3 2.5 1.34 2.5 3 2.5 3-1.12 3-2.5"/></svg>
+        </div>
+        <span class="h-badge-label">Financing<br>Available</span>
+      </div>
+    </div>
+
+    <!-- RATING -->
+    <div class="hero-rating">
+      <div class="stars">
+        <svg viewBox="0 0 22 22"><polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#f5b800"/></svg>
+        <svg viewBox="0 0 22 22"><polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#f5b800"/></svg>
+        <svg viewBox="0 0 22 22"><polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#f5b800"/></svg>
+        <svg viewBox="0 0 22 22"><polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#f5b800"/></svg>
+        <svg viewBox="0 0 22 22">
+          <defs><clipPath id="h2"><rect x="0" y="0" width="11" height="22"/></clipPath></defs>
+          <polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#e0e0e0"/>
+          <polygon points="11,2 13.9,8 21,9 16,14 17.6,21 11,17.5 4.4,21 6,14 1,9 8.1,8" fill="#f5b800" clip-path="url(#h2)"/>
+        </svg>
+      </div>
+      <div class="rating-txt"><strong>4.9/5</strong> Customer Rating &nbsp;·&nbsp; 2,400+ Reviews</div>
+    </div>
+
+    <!-- CTA -->
+    <a href="#" class="cta-btn">
+      Check Eligibility
+      <span class="arrow-circle">
+        <svg viewBox="0 0 18 18"><line x1="3" y1="9" x2="15" y2="9"/><polyline points="10,4 15,9 10,14"/></svg>
+      </span>
+    </a>
+
+    <!-- TRUST -->
+    <div class="hero-trust">
+      <span class="trust-item">
+        <svg viewBox="0 0 16 16"><path d="M8 2L3 5v4c0 3 2.5 5.5 5 6 2.5-.5 5-3 5-6V5L8 2z"/></svg>
+        Licensed
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 16 16"><path d="M8 2L3 5v4c0 3 2.5 5.5 5 6 2.5-.5 5-3 5-6V5L8 2z"/><polyline points="6,8 7.5,9.5 10,7"/></svg>
+        Insured
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 16 16"><circle cx="8" cy="7" r="3"/><path d="M8 1C5.2 1 3 3.2 3 6c0 4 5 9 5 9s5-5 5-9c0-2.8-2.2-5-5-5z"/></svg>
+        Local Experts
+      </span>
+    </div>
+  </div>
+
+  <!-- RIGHT — image -->
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1200&q=85"
+      alt="Luxury walk-in shower with marble walls and matte black fixtures"
+    />
+    <div class="img-pill">
+      <div class="img-pill-dot"></div>
+      <span class="img-pill-text">Available in Your Area</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features">
+  <p class="features-title">WHY CHOOSE <span>MODERN BATH?</span></p>
+  <p class="features-sub">Everything you need for a beautiful bathroom — without the headache</p>
+  <div class="features-grid">
+
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 28 28"><path d="M6 14h4l3-8 4 16 3-8h4"/></svg>
+      </div>
+      <div class="feat-title">Simple Process</div>
+      <div class="feat-desc">We guide you through every step — from picking your style to scheduling the install. No jargon, no surprises.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="16" rx="2"/><path d="M4 11h20"/><path d="M9 16h2M13 16h6"/></svg>
+      </div>
+      <div class="feat-title">Flexible Financing</div>
+      <div class="feat-desc">Affordable payment plans to fit your budget. We'll find an option that works for you before any work begins.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 28 28"><path d="M5 20h18M8 20v-6a6 6 0 0 1 12 0v6"/><path d="M11 14h6"/></svg>
+      </div>
+      <div class="feat-title">Minimal Disruption</div>
+      <div class="feat-desc">Our team works efficiently and keeps your home tidy throughout — we respect your space and daily routine.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon">
+        <svg viewBox="0 0 28 28"><circle cx="14" cy="10" r="4"/><path d="M6 24c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </div>
+      <div class="feat-title">Expert Guidance</div>
+      <div class="feat-desc">Our experienced specialists help you choose the right materials and fixtures to match your taste and budget.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ BOTTOM CTA ══ -->
+<section class="bottom-cta">
+  <h2>READY FOR YOUR <span>DREAM BATHROOM?</span></h2>
+  <p>Takes less than 60 seconds to see if you qualify. No obligation, no pressure — just a free quote.</p>
+  <a href="#" class="cta-btn">
+    Check Eligibility — It's Free
+    <span class="arrow-circle">
+      <svg viewBox="0 0 18 18"><line x1="3" y1="9" x2="15" y2="9"/><polyline points="10,4 15,9 10,14"/></svg>
+    </span>
+  </a>
+  <div class="bottom-trust">
+    <span class="trust-item">
+      <svg viewBox="0 0 16 16"><path d="M8 2L3 5v4c0 3 2.5 5.5 5 6 2.5-.5 5-3 5-6V5L8 2z"/></svg>
+      Licensed
+    </span>
+    <span class="trust-item">
+      <svg viewBox="0 0 16 16"><path d="M8 2L3 5v4c0 3 2.5 5.5 5 6 2.5-.5 5-3 5-6V5L8 2z"/><polyline points="6,8 7.5,9.5 10,7"/></svg>
+      Insured
+    </span>
+    <span class="trust-item">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="7" r="3"/><path d="M8 1C5.2 1 3 3.2 3 6c0 4 5 9 5 9s5-5 5-9c0-2.8-2.2-5-5-5z"/></svg>
+      Local
+    </span>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 Modern Bath Specialists. All rights reserved.</p>
+  <p>Privacy Policy · Terms of Service</p>
+</footer>
+
+</body>
+</html>
